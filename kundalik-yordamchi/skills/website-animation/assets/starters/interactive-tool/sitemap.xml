@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://REPLACE_DOMAIN/</loc>
+    <lastmod>REPLACE_YYYY-MM-DD</lastmod>
+  </url>
+  <!-- one <url> per public page; not 404.html -->
+</urlset>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: measured-audit
+expected_outcome: |
+  The page is measured with the audit script (Lighthouse mobile, LCP, CLS, TBT/INP, axe, phone and laptop shots), the root causes are fixed, it is re-measured, and the result is reported honestly with the numbers.
+context:
+  scaffold_script: place-files.sh

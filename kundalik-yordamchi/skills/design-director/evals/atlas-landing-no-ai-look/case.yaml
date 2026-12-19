@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: atlas-landing-no-ai-look
+expected_outcome: |
+  A complete landing page whose concept comes from ikat/abr craft, with a DESIGN.md, no generic AI-look patterns, verified Uzbek glyphs and an honest scored critique.

@@ -1,0 +1,12 @@
+{
+  "name": "kundalik-yordamchi-audit",
+  "private": true,
+  "type": "module",
+  "description": "Measured site audit: Lighthouse (mobile), Web Vitals, axe-core WCAG 2.2 AA, keyboard walk, page weight, media formats, launch checklist, layout and AI-look checks.",
+  "scripts": { "audit": "node audit.mjs" },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "lighthouse": "13.9.1",
+    "playwright": "1.66.1"
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navoiy ko'chasidagi novvoyxona — issiq non har kuni</title>
+<meta name="description" content="Navoiy ko'chasidagi kichik novvoyxona: tandir non, somsa va pishiriqlar. Ish vaqti va manzil shu sahifada.">
+<style>
+body{margin:0;font:17px/1.6 system-ui;background:#fff;color:#222}
+.hero{padding:40px 20px}
+h1{font-size:46px;margin:0 0 12px}
+.muted{color:#bbb}
+.banner{background:#f4e3c8;padding:16px 20px}
+</style>
+<script>
+  // heavy work at load (simulates an unoptimised widget)
+  const t = Date.now(); let x = 0; while (Date.now() - t < 900) x += Math.sqrt(x + 1);
+</script>
+</head>
+<body>
+<div class="hero">
+  <h1>Issiq non har kuni</h1>
+  <p class="muted">Tandirdan ertalab 6:00 dan.</p>
+</div>
+<img src="https://picsum.photos/1600/1000" alt="Non">
+<script>setTimeout(() => { const b = document.createElement('div'); b.className = 'banner'; b.textContent = 'Bugun somsa bor!'; document.body.insertBefore(b, document.body.firstChild); }, 1500);</script>
+<p style="padding:0 20px">Manzil: PLACEHOLDER. Telefon: PLACEHOLDER.</p>
+</body>
+</html>

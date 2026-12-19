@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: taxi-app-order-screens
+expected_outcome: |
+  A complete iOS order flow including empty, loading, error and success states, platform conventions, usability heuristics and accessibility checks.

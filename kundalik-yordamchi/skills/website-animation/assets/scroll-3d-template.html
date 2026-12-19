@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE: Story title, 30-60 characters with the subject</title>
+<meta name="description" content="REPLACE: what the visitor learns or sees in this story, 70-160 characters, in the page language.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b2f63'/%3E%3C/svg%3E">
+<!-- Hosted? add the full launch set from assets/launch-kit/ (OG, icons, manifest, JSON-LD). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* TEMPLATE: a tested scroll + 3D engine. Replace every REPLACE: comment, the copy, the colours and the scene builders.
+   VOICE  REPLACE: who reads it and how it should feel
+   IDEA   REPLACE: the real-world thing the page behaves like
+   PICTURE one fixed 3D world: a night scene for the intro, white-studio dioramas for each chapter
+   COLOUR REPLACE: night #050c22, studio white, accent #2457ff
+   TYPE   Archivo expanded 800 caps for display, Archivo for text
+   LAYOUT sticky copy left + model right on laptop; on phone model on top, copy panel below */
+:root{color-scheme:dark;--night:#050c22;--ink:#0d1220;--ink2:#2c3445;--line:#d9dee6;--accent:#2457ff;--accent2:#a9c1ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+#sky,#sky i{position:fixed;inset:0}
+#sky{z-index:0;pointer-events:none}
+#sky i{opacity:0;transition:opacity .8s}
+#sky i.on{opacity:1}
+.s-night{background:linear-gradient(180deg,#01061a 0%,#06205e 45%,#2a5bd8 80%,#9fb8ff 100%)}
+.s-studio{background:linear-gradient(180deg,#fff 0%,#eef1f6 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+#labels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;padding:5px 11px;border-radius:14px;background:#fff;color:var(--ink);border:1px solid #cfd6e0;box-shadow:0 3px 12px rgba(10,20,40,.16);opacity:0;transition:opacity .25s}
+.lbl.n{background:rgba(6,14,38,.9);color:#fff;border-color:rgba(170,195,255,.45)}
+.lbl.big{font-size:15px;font-weight:800}
+.lbl.warn{background:#dc2626;border-color:#dc2626;color:#fff}
+.lbl.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+main,footer{position:relative;z-index:3}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:18px;padding:14px max(4vw,16px);color:#fff;mix-blend-mode:difference}
+nav b{font-weight:900;font-stretch:125%;font-size:15px;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;padding:10px 0}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:11}
+.stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:80px max(5vw,16px) 40px}
+.copy{width:min(440px,40vw)}
+.light{color:var(--ink)}
+.disp{font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1.disp{font-size:clamp(44px,7.4vw,112px);max-width:11ch}
+h2.disp{font-size:clamp(32px,4vw,56px);margin-bottom:14px}
+.k{font-weight:800;font-size:14px;margin:0 0 10px;color:var(--accent)}
+.dark .k{color:var(--accent2)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:52ch;margin:18px 0 10px}
+.hero .stick{align-items:flex-start;padding-top:120px}
+.meter{margin:14px 0 4px}
+.meter .row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.meter .tr{height:8px;border-radius:4px;background:var(--line);margin:6px 0;overflow:hidden}
+.meter .tr i{display:block;height:100%;width:0;background:var(--accent)}
+.band{min-height:92svh;display:grid;align-content:center;padding:clamp(60px,8vw,120px) max(5vw,16px)}
+.band.blk{background:#05070d;color:#fff}
+.band.wht{background:#fff;color:var(--ink)}
+.stack .disp{font-size:clamp(40px,8.5vw,132px)}
+.ghost::before{content:attr(data-ghost)} /* decorative outline text lives in CSS, not in the reading order or the contrast audit */
+.ghost{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35)}
+.wht .ghost{-webkit-text-stroke-color:rgba(13,18,32,.25)}
+.band p{max-width:56ch;font-size:clamp(17px,1.5vw,20px);margin:22px 0 0}
+.sec{background:#fff;color:var(--ink);padding:clamp(60px,7vw,110px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px}
+.card b{display:block;font-size:19px;margin-bottom:6px}
+.card span{color:var(--ink2);font-size:15.5px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;font-weight:800;text-decoration:none;border:1.5px solid var(--ink)}
+.cta a.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+footer{background:#05070d;color:#b7c0d1;font-size:14px;padding:28px max(5vw,16px) 40px}
+footer p{max-width:1240px;margin:0 auto 6px}
+@media(min-width:761px){.light .stick{background:linear-gradient(90deg,rgba(255,255,255,.94) 0,rgba(255,255,255,.8) 34%,rgba(255,255,255,0) 52%)}.hero .stick{background:linear-gradient(90deg,rgba(1,6,26,.55) 0,rgba(1,6,26,0) 55%)}}
+.nogl .light .stick{background:#f3f5f8}
+.nogl .hero .stick{background:#0a1736}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ nav{padding:12px 14px}nav a{display:none}
+ .stick{align-items:flex-end;padding:64px 10px 10px}
+ .hero .stick{align-items:flex-start;padding:84px 16px 16px}
+ h1.disp{font-size:clamp(40px,12vw,60px)}
+ .lead{font-size:16px}
+ .copy{width:100%;max-height:50svh;overflow:auto;overscroll-behavior:contain;padding:14px 16px 12px;border-radius:18px}
+ .light .copy{background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(10,20,40,.16);border:1px solid #dfe4eb}
+ .hero .copy{background:none;padding:0;max-height:none;overflow:visible}
+ .copy h2.disp{font-size:26px;margin-bottom:8px}
+ .copy>p{font-size:15px;line-height:1.45}
+ .lbl{font-size:12.5px;padding:4px 9px}
+ .band{min-height:80svh}.stack .disp{font-size:clamp(36px,11vw,64px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#sky i{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky"><i class="s-night on"></i><i class="s-studio"></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels"></div>
+<div id="bar"></div>
+<nav aria-label="Sections"><b>REPLACE: Short name</b><a href="#build">Chapter one</a><a href="#state">Chapter two</a><a href="#more">Details</a></nav>
+<main>
+<!-- Scene sections: transparent, tall, sticky copy. data-scene must match a key() case below. -->
+<section class="hero dark" id="intro" data-scene="intro" style="height:170svh">
+ <div class="stick"><div class="copy" style="width:min(820px,100%)">
+  <h1 class="disp">REPLACE: the big title</h1>
+  <p class="lead">REPLACE: two sentences that say what this page is and why it matters.</p>
+ </div></div>
+</section>
+
+<!-- Solid band: hides the camera jump between scenes. -->
+<section class="band blk" id="band1">
+ <div class="stack"><p class="disp ghost" aria-hidden="true" data-ghost="Chapter one"></p><h2 class="disp">REPLACE: chapter title</h2></div>
+ <p>REPLACE: one short paragraph that sets up the next scene.</p>
+</section>
+
+<section class="light" id="build" data-scene="build" style="height:300svh">
+ <div class="stick"><div class="copy">
+  <p class="k">REPLACE: chapter label</p>
+  <h2 class="disp">REPLACE: scene heading</h2>
+  <p>REPLACE: what the visitor sees being built as they scroll.</p>
+  <div class="meter"><div class="row"><span>Built (illustration)</span><span id="bN">0 / 8</span></div><div class="tr"><i id="bM"></i></div></div>
+ </div></div>
+</section>
+
+<section class="band wht" id="band2">
+ <div class="stack"><p class="disp ghost" aria-hidden="true" data-ghost="Chapter two"></p><h2 class="disp">REPLACE: chapter title</h2></div>
+ <p>REPLACE: one short paragraph.</p>
+</section>
+
+<section class="light" id="state" data-scene="state" style="height:300svh">
+ <div class="stick"><div class="copy">
+  <p class="k">REPLACE: chapter label</p>
+  <h2 class="disp">REPLACE: before → after</h2>
+  <p>REPLACE: what changes between the two states.</p>
+  <div class="meter"><div class="row"><span>State A</span><span>State B</span></div><div class="tr"><i id="sM"></i></div><b id="sT">State A</b></div>
+ </div></div>
+</section>
+
+<section class="sec" id="more">
+ <div class="in">
+  <p class="k">REPLACE: label</p>
+  <h2 class="disp">REPLACE: the takeaway</h2>
+  <div class="cards">
+   <div class="card"><b>REPLACE: point one</b><span>REPLACE: one or two sentences, with a source [1].</span></div>
+   <div class="card"><b>REPLACE: point two</b><span>REPLACE: one or two sentences.</span></div>
+   <div class="card"><b>REPLACE: point three</b><span>REPLACE: one or two sentences.</span></div>
+  </div>
+  <div class="cta"><a class="pri" href="#intro">Back to the top</a></div>
+ </div>
+</section>
+</main>
+<footer><p>REPLACE: sources and credits. 3D models are simplified illustrations.</p></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+/* Three.js 0.187 as an ES module, started on the first scroll/tap/key or 4 s after load, so the first paint and
+   Total Blocking Time never pay for parsing Three and compiling shaders. The HTML text is complete without it.
+   If the CDN fails, THREE stays null and the page keeps its no-WebGL fallback. */
+let THREE=null,started=false;
+const KICK=["scroll","pointerdown","keydown","wheel","touchstart"];
+async function start(){if(started)return;started=true;KICK.forEach(function(e){removeEventListener(e,kick)});
+ try{THREE=await import("three")}catch(e){THREE=null}
+ requestAnimationFrame(function(){setTimeout(run,0)})}
+function kick(){start()}
+KICK.forEach(function(e){addEventListener(e,kick,{passive:true,once:true})});
+if(document.readyState==="complete")setTimeout(start,4000);else addEventListener("load",function(){setTimeout(start,4000)});
+function run(){
+"use strict";
+/* ---------------- scroll state ---------------- */
+var scenes=[].slice.call(document.querySelectorAll("[data-scene]"));
+var S={scene:scenes[0].dataset.scene,p:0,el:scenes[0],box:null,cover:0};
+var SKY={intro:"s-night",build:"s-studio",state:"s-studio"}; /* REPLACE: one sky per scene */
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function lerp(a,b,k){return a+(b-a)*k}
+function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+function measure(){
+ var vh=innerHeight,best=-1e9;
+ scenes.forEach(function(el){var r=el.getBoundingClientRect(),v=Math.min(r.bottom,vh)-Math.max(r.top,0);
+  if(v>best){best=v;S.scene=el.dataset.scene;S.el=el;S.p=clamp(-r.top/Math.max(1,r.height-vh),0,1)}});
+ var cp=S.el.querySelector(".copy");S.box=cp?cp.getBoundingClientRect():null;
+ var c=0;[].forEach.call(document.querySelectorAll(".band,.sec,footer"),function(b){var r=b.getBoundingClientRect();c=Math.max(c,Math.min(r.bottom,vh)-Math.max(r.top,0))});S.cover=c/vh;
+ var d=document.documentElement;document.getElementById("bar").style.width=(100*scrollY/Math.max(1,d.scrollHeight-vh))+"%";
+ ui();
+}
+function ui(){ /* REPLACE: update HTML that follows the scroll (keep text readable at load) */
+ [].forEach.call(document.querySelectorAll("#sky i"),function(i){i.classList.toggle("on",i.classList.contains(SKY[S.scene]))});
+ if(S.scene==="build"){var n=Math.min(8,Math.floor(S.p*9));document.getElementById("bN").textContent=n+" / 8";document.getElementById("bM").style.width=(n/8*100)+"%"}
+ if(S.scene==="state"){document.getElementById("sM").style.width=(S.p*100)+"%";document.getElementById("sT").textContent=S.p<.5?"State A":"State B"}
+}
+addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);measure();
+
+/* ---------------- renderer (with no-WebGL fallback) ---------------- */
+var cv=document.getElementById("gl"),R=null;
+try{if(THREE)R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){R=null}
+if(!R){document.documentElement.classList.add("nogl");cv.style.display="none";return}
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.5,800);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8e9bb0,.6*Math.PI));
+var sun=new THREE.DirectionalLight(0xffffff,.95*Math.PI);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+var sc=sun.shadow.camera;sc.left=-140;sc.right=140;sc.top=140;sc.bottom=-140;sc.far=400;sun.shadow.bias=-.0006;
+scene.add(sun);scene.add(sun.target);
+var FOG=new THREE.Fog(0xf2f4f8,180,420);
+
+/* ---------------- helpers ---------------- */
+var V=function(x,y,z){return new THREE.Vector3(x,y,z)},UP=V(0,1,0);
+var BOX=new THREE.BoxGeometry(1,1,1),CYL=new THREE.CylinderGeometry(1,1,1,6);
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75,metalness:.05,flatShading:true},o||{}))}
+function mesh(g,m,x,y,z,sx,sy,sz,parent){var o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
+function beam(parent,a,b,r,m){var d=V().subVectors(b,a),o=new THREE.Mesh(CYL,m);o.scale.set(r,d.length(),r);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(UP,d.normalize());o.castShadow=true;parent.add(o);return o}
+/* WebGL lines are 1px: draw cables as tubes */
+function cable(parent,pts,r,m){var o=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.max(8,pts.length*2),r,5,false),m);parent.add(o);return o}
+function sag(a,b,s){var p=[];for(var i=0;i<=14;i++){var t=i/14,q=V().lerpVectors(a,b,t);q.y-=s*4*t*(1-t);p.push(q)}return p}
+function pulses(parent,pts,n,col,size){var cu=new THREE.CatmullRomCurve3(pts),m=new THREE.MeshBasicMaterial({color:col}),arr=[];
+ for(var i=0;i<n;i++){var s=new THREE.Mesh(new THREE.SphereGeometry(size,10,8),m);parent.add(s);arr.push(s)}
+ return function(t,on){arr.forEach(function(s,i){s.visible=on;if(on)s.position.copy(cu.getPointAt((((t+i/n)%1)+1)%1))})}}
+function studio(x,ground){var g=new THREE.Group();g.position.x=x;scene.add(g);var gr=new THREE.Mesh(new THREE.PlaneGeometry(520,260),mat(ground,{flatShading:false}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;g.add(gr);return g}
+function tint(g,x0,x1,c){var m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,260),mat(c,{flatShading:false}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,.03,0);m.receiveShadow=true;g.add(m)}
+
+/* labels: one DOM element per 3D point; placed, clamped and de-collided every frame */
+var LB=[],lbBox=document.getElementById("labels");
+function label(txt,scn,pos,cls){var d=document.createElement("div");d.className="lbl "+(cls||"");d.textContent=txt;lbBox.appendChild(d);var o={d:d,s:scn,p:pos,show:true};LB.push(o);return o}
+
+/* ---------------- REPLACE: scene builders ---------------- */
+/* intro (night, at origin): a slowly turning sculpture */
+var INTRO=new THREE.Group();scene.add(INTRO);
+var plate=new THREE.Mesh(new THREE.CylinderGeometry(40,44,4,48),mat(0x1b2f63,{emissive:0x1b2f63,emissiveIntensity:.15}));plate.position.y=-2;plate.receiveShadow=true;INTRO.add(plate);
+var glow=mat(0x7fb0ff,{emissive:0x2457ff,emissiveIntensity:.5});
+for(var i=0;i<9;i++){var a=i/9*Math.PI*2,h=8+((i*37)%11);mesh(BOX,glow,Math.cos(a)*24,h/2,Math.sin(a)*24,6,h,6,INTRO)}
+mesh(new THREE.IcosahedronGeometry(1,0),mat(0xffffff,{emissive:0x9fb8ff,emissiveIntensity:.35}),0,12,0,9,9,9,INTRO);
+label("REPLACE: label","intro",V(0,26,0),"n big");
+
+/* build (studio at x=1000): items rise one by one, a cable links them, flow starts when complete */
+var B=studio(1000,0xe9edf2);tint(B,-260,0,0xdfe6f1);tint(B,0,260,0xefe3cc);
+var item=mat(0x2a3444,{metalness:.3}),items=[];
+for(i=0;i<8;i++){var g=new THREE.Group();g.position.set(-105+i*30,0,0);B.add(g);
+ beam(g,V(-3,0,-3),V(0,16,0),.5,item);beam(g,V(3,0,-3),V(0,16,0),.5,item);beam(g,V(3,0,3),V(0,16,0),.5,item);beam(g,V(-3,0,3),V(0,16,0),.5,item);
+ mesh(BOX,mat(0x2457ff),0,16,0,8,.8,.8,g);items.push(g)}
+var CM=new THREE.MeshBasicMaterial({color:0x111827}),links=[],path=[];
+for(i=0;i<7;i++){var pa=V(-105+i*30,15.6,0),pb=V(-75+i*30,15.6,0),pts=sag(pa,pb,2);links.push(cable(B,pts,.22,CM));path=path.concat(i?pts.slice(1):pts)}
+var flow=pulses(B,path,5,0x2457ff,.7);
+label("REPLACE: start","build",V(1000-105,20,0));label("REPLACE: end","build",V(1000+105,20,0));
+var bState=label("Under construction","build",V(1000,30,0),"warn");
+
+/* state (studio at x=2000): a level and colour move from state A to state B */
+var ST=studio(2000,0xe9edf2);
+var tank=mesh(BOX,mat(0xc4ccd6),0,10,0,40,20,30,ST);tank.material.transparent=true;tank.material.opacity=.35;
+var fill=mesh(BOX,mat(0x2f8fe0,{flatShading:false}),0,6,0,38,12,28,ST);
+var caps=[];for(i=0;i<5;i++){caps.push(mesh(new THREE.ConeGeometry(1,1,7),mat(0xffffff),-60+i*8,3,-30,5,6,5,ST))}
+var sLbl=label("State A","state",V(2000,26,0),"ok");
+
+/* ---------------- camera ---------------- */
+function key(scn,p){ /* REPLACE: target t and camera offset o per scene, p = 0..1 */
+ if(scn==="intro"){var a=-.4+.6*p;return{t:V(0,4,0),o:V(Math.sin(a)*95,42-8*p,Math.cos(a)*95)}}
+ if(scn==="build"){return{t:V(1000+lerp(-110,110,ease(p*1.05)),8,0),o:V(-36,44,104)}}
+ var b=-.25+.2*p;return{t:V(2000,8,0),o:V(Math.sin(b)*120,52,Math.cos(b)*120)}}
+var VO="";
+function frameCam(scn){var w=innerWidth,h=innerHeight,ph=w<=760,ky=scn+ph+w+"x"+h;if(ky===VO)return;VO=ky;
+ if(ph)cam.setViewOffset(w,h,0,scn==="intro"?-h*.2:h*.24,w,h);   /* phone: copy below (or above in the hero) */
+ else cam.setViewOffset(w,h,-w*(scn==="intro"?.24:.18),0,w,h);   /* laptop: copy on the left */
+ cam.updateProjectionMatrix()}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;VO="";frameCam(S.scene)}
+addEventListener("resize",size);size();
+
+/* ---------------- loop ---------------- */
+var sp={},cur=null,curT=V(),clk=new THREE.Clock(),T=0,v3=V();
+function frame(){
+ var dt=Math.min(.05,clk.getDelta());T+=dt;
+ var s=S.scene;sp[s]=RM||sp[s]==null?S.p:lerp(sp[s],S.p,1-Math.pow(.001,dt));var p=sp[s];
+ frameCam(s);var asp=innerWidth/innerHeight,f=asp<.6?1.6:asp<1?1.3:asp<1.35?1.12:1,k=key(s,p);
+ var want=k.t.clone().add(k.o.multiplyScalar(f));
+ if(!cur||cur.distanceTo(want)>300||RM){cur=want.clone();curT.copy(k.t)}else{var a=1-Math.pow(.02,dt);cur.lerp(want,a);curT.lerp(k.t,a)}
+ cam.position.copy(cur);cam.lookAt(curT);sun.position.copy(curT).add(V(-60,120,70));sun.target.position.copy(curT);
+ scene.fog=s==="intro"?null:FOG;
+ /* REPLACE: per-scene animation */
+ if(s==="intro"&&!RM)INTRO.rotation.y=T*.08;
+ if(s==="build"){var built=p*9;items.forEach(function(g,i){var q=ease(built-i);g.scale.set(1,Math.max(.001,q),1);g.visible=q>.001});
+  links.forEach(function(l,i){l.visible=built-i-1>=1});var done=built>=8.6;flow(T*.25,done);
+  bState.d.textContent=done?"Complete":"Under construction";bState.d.className="lbl "+(done?"ok":"warn")}
+ if(s==="state"){var w=ease(p);fill.scale.y=lerp(12,4,w);fill.position.y=fill.scale.y/2;fill.material.color.setHex(w>.5?0x6d8fae:0x2f8fe0);
+  caps.forEach(function(c){c.scale.setScalar(lerp(2,6,w))});sLbl.d.textContent=w<.5?"State A":"State B"}
+ if(S.cover<.995)R.render(scene,cam);
+ placeLabels(s);
+ requestAnimationFrame(frame)}
+function placeLabels(s){
+ var W=innerWidth,H=innerHeight,bx=S.box,placed=[],vis=[],hidden=S.cover>.35;
+ LB.forEach(function(l){var on=!hidden&&l.show&&l.s.split(" ").indexOf(s)>=0;
+  if(on){v3.copy(l.p).project(cam);on=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05}
+  if(!on){l.d.style.opacity=0;return}
+  if(l.d.textContent!==l.tx){l.tx=l.d.textContent;l.w=0}
+  if(!l.w){l.w=l.d.offsetWidth;l.h=l.d.offsetHeight}
+  vis.push({l:l,x:(v3.x*.5+.5)*W,y:(-v3.y*.5+.5)*H,pr:/warn|big|ok/.test(l.d.className)?0:1})});
+ vis.sort(function(a,b){return a.pr-b.pr});
+ vis.forEach(function(o){var l=o.l,w=l.w,h=l.h,x=clamp(o.x-w/2,8,W-w-8),y=clamp(o.y-h-4,58,H-h-8),ok=true,i,b;
+  for(var t=0;t<3;t++){var hit=null;for(i=0;i<placed.length;i++){b=placed[i];if(x<b[0]+b[2]+4&&x+w+4>b[0]&&y<b[1]+b[3]+3&&y+h+3>b[1]){hit=b;break}}if(!hit)break;y=hit[1]-h-4;if(y<58){ok=false;break}}
+  if(o.x<-w/2||o.x>W+w/2||o.y<58)ok=false; /* anchor off-screen: hide, never pin to an edge */
+  if(ok&&bx&&x<bx.right+6&&x+w>bx.left-6&&y<bx.bottom+6&&y+h>bx.top-6)ok=false;
+  if(ok)for(i=0;i<placed.length;i++){b=placed[i];if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]){ok=false;break}}
+  l.d.style.opacity=ok?1:0;if(ok){placed.push([x,y,w,h]);l.d.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)"}})}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

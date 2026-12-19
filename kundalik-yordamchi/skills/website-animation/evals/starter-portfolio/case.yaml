@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: starter-portfolio
+expected_outcome: |
+  A portfolio built from the portfolio starter: a lead project, a case page per project with role and decision, contact on the first screen, view transitions, and no invented clients.

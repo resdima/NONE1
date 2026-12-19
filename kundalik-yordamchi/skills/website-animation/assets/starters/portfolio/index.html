@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE_NAME — REPLACE_ROLE, REPLACE_CITY</title>
+<meta name="description" content="REPLACE_DESCRIPTION: kim siz, qanday ish qilasiz va kim bilan. 70-160 belgi.">
+<link rel="canonical" href="https://REPLACE_DOMAIN/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REPLACE_NAME">
+<meta property="og:title" content="REPLACE_NAME — REPLACE_ROLE">
+<meta property="og:description" content="REPLACE_DESCRIPTION">
+<meta property="og:url" content="https://REPLACE_DOMAIN/">
+<meta property="og:image" content="https://REPLACE_DOMAIN/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="REPLACE_OG_ALT">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#f2f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"REPLACE_NAME","jobTitle":"REPLACE_ROLE","url":"https://REPLACE_DOMAIN/","sameAs":["https://REPLACE_PROFILE_URL"]}
+</script>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a class="skip" href="#main">Asosiy matnga oʻtish</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="./" aria-current="page">REPLACE_NAME</a>
+  <nav aria-label="Asosiy"><a href="#work">Ishlar</a><a href="#about">Men haqimda</a><a href="#contact">Aloqa</a></nav>
+</div></header>
+
+<main id="main">
+  <section class="intro wrap" aria-labelledby="h-intro">
+    <h1 id="h-intro">REPLACE_ONE_LINE</h1>
+    <p>REPLACE: nima qilasiz va kim uchun, bir jumlada. Hozir ishga ochiqmisiz.</p>
+    <div class="links"><a class="big-cta" href="mailto:REPLACE_EMAIL">Loyihangizni yozing</a><a href="https://t.me/REPLACE_TELEGRAM">Telegram</a></div>
+  </section>
+
+  <section id="work" class="wrap" aria-labelledby="h-work">
+    <h2 id="h-work" class="sr">Tanlangan ishlar</h2>
+    <!-- 4-8 projects. Each row: title, meta (year · type), one line of what YOU did, a cover. Real work only. -->
+    <ul class="works">
+      <li><a href="./work/project-1.html" data-cover="./covers/p1.svg">
+        <div class="cover"><img src="./covers/p1.svg" alt="REPLACE_PROJECT_1 muqovasi" width="1200" height="800" loading="lazy" style="view-transition-name:cover-1"></div>
+        <h3>REPLACE_PROJECT_1</h3><span class="meta">REPLACE_YEAR · REPLACE_TYPE</span>
+        <p class="what">REPLACE: bu loyihada aynan siz nima qildingiz.</p></a></li>
+      <li><a href="./work/project-1.html" data-cover="./covers/p2.svg">
+        <div class="cover"><img src="./covers/p2.svg" alt="REPLACE_PROJECT_2 muqovasi" width="1200" height="800" loading="lazy"></div>
+        <h3>REPLACE_PROJECT_2</h3><span class="meta">REPLACE_YEAR · REPLACE_TYPE</span>
+        <p class="what">REPLACE</p></a></li>
+      <li><a href="./work/project-1.html" data-cover="./covers/p3.svg">
+        <div class="cover"><img src="./covers/p3.svg" alt="REPLACE_PROJECT_3 muqovasi" width="1200" height="800" loading="lazy"></div>
+        <h3>REPLACE_PROJECT_3</h3><span class="meta">REPLACE_YEAR · REPLACE_TYPE</span>
+        <p class="what">REPLACE</p></a></li>
+      <li><a href="./work/project-1.html" data-cover="./covers/p4.svg">
+        <div class="cover"><img src="./covers/p4.svg" alt="REPLACE_PROJECT_4 muqovasi" width="1200" height="800" loading="lazy"></div>
+        <h3>REPLACE_PROJECT_4</h3><span class="meta">REPLACE_YEAR · REPLACE_TYPE</span>
+        <p class="what">REPLACE</p></a></li>
+    </ul>
+  </section>
+
+  <section class="band wrap" id="about" aria-labelledby="h-about">
+    <div class="about">
+      <h2 id="h-about">Men haqimda</h2>
+      <div>
+        <p>REPLACE: tajriba, qaysi sohalar, qanday ishlaysiz. Faqat haqiqiy mijoz va mukofotlar.</p>
+        <p>REPLACE: xizmatlar roʻyxati yoki asosiy vositalar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="contact" aria-labelledby="h-contact" style="padding-top:0">
+    <h2 id="h-contact">Birga ishlaymizmi?</h2>
+    <a class="big-mail" href="mailto:REPLACE_EMAIL">REPLACE_EMAIL</a>
+    <div class="links"><a href="https://t.me/REPLACE_TELEGRAM">Telegram</a><a href="https://REPLACE_PROFILE_URL">REPLACE_PROFILE</a></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© REPLACE_YEAR REPLACE_NAME</span><a href="./privacy.html">Maxfiylik</a></div></footer>
+
+<div class="float" aria-hidden="true"><img alt="" width="1200" height="800"></div>
+<script>
+(() => {
+  // Desktop: the hovered project's cover follows the pointer (one transform per frame, no layout work)
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fine) return;
+  const fl = document.querySelector('.float'), im = fl.querySelector('img');
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, raf = 0, on = false;
+  const tick = () => { cx += (x - cx) * (reduce ? 1 : .18); cy += (y - cy) * (reduce ? 1 : .18);
+    fl.style.transform = `translate3d(${cx - fl.offsetWidth / 2}px,${cy - fl.offsetHeight / 2}px,0) scale(${on ? 1 : .92})`;
+    raf = (Math.abs(x - cx) + Math.abs(y - cy) > .5 || on) ? requestAnimationFrame(tick) : 0; };
+  addEventListener('pointermove', e => { x = e.clientX + 40; y = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  document.querySelectorAll('.works a').forEach(a => {
+    a.addEventListener('pointerenter', () => { im.src = a.dataset.cover; on = true; fl.classList.add('on'); if (!raf) raf = requestAnimationFrame(tick); });
+    a.addEventListener('pointerleave', () => { on = false; fl.classList.remove('on'); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pitch-deck-coffee-uz
+expected_outcome: |
+  A 10-slide pitch deck in Uzbek built through an available slides route, with an assertion-title story, a deck design system, speaker notes and a scored critique.

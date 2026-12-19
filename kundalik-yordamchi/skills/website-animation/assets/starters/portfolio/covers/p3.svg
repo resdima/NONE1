@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <!-- PLACEHOLDER cover 3: replace with a real image of the project (AVIF/WebP + srcset) -->
+  <rect width="1200" height="800" fill="#d7a98c"/>
+  <g fill="#4a2c22"><rect x="240" y="140" width="510" height="520" rx="36"/><circle cx="800" cy="390" r="155" opacity=".55"/></g>
+  <text x="60" y="740" font-family="system-ui,sans-serif" font-size="34" font-weight="700" fill="#4a2c22" opacity=".6">PLACEHOLDER 3</text>
+</svg>

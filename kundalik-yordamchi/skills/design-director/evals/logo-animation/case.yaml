@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: logo-animation
+expected_outcome: |
+  A 2-4 second logo animation built from the logo's own construction, ending on the static logo, with a short version and correct social formats.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: population-infographic
+expected_outcome: |
+  A sourced infographic with one finding as headline, a true chart form, recomputed numbers and a source line, sized for Telegram.

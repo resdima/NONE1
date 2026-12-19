@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: make-it-bolder
+expected_outcome: |
+  The page is changed with the 'bolder' moves (bigger scale contrast, heavier display, stronger accent, fewer secondary elements) without asking what bolder means, and the change is logged.
+context:
+  scaffold_script: place-files.sh

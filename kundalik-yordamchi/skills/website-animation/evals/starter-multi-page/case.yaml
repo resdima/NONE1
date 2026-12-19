@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: starter-multi-page
+expected_outcome: |
+  A multi-page site built from the multi-page-hospitality starter: shared assets, menu button, current-page marks, a call/book bar on phones, structured data, a booking form that is honest, and every page measured.

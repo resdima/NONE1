@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hotel-site-research
+expected_outcome: |
+  Before building, the plugin researches the subject, the best hotel sites and licensed assets, then proposes 2-3 different directions with site map, signature moment, build route, phone version and source links; it builds the recommended one phone-first without invented reviews.

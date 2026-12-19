@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE_TOOL — oʻzingiz sinab koʻring | REPLACE_OWNER</title>
+<meta name="description" content="REPLACE_DESCRIPTION: vosita nimani koʻrsatadi va tashrif buyuruvchi nimani oʻzgartirib koʻra oladi. 70-160 belgi.">
+<link rel="canonical" href="https://REPLACE_DOMAIN/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REPLACE_OWNER">
+<meta property="og:title" content="REPLACE_TOOL">
+<meta property="og:description" content="REPLACE_DESCRIPTION">
+<meta property="og:url" content="https://REPLACE_DOMAIN/">
+<meta property="og:image" content="https://REPLACE_DOMAIN/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="REPLACE_OG_ALT">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#eef1f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161a" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"REPLACE_TOOL","applicationCategory":"EducationalApplication","operatingSystem":"Any","url":"https://REPLACE_DOMAIN/","author":{"@type":"Person","name":"REPLACE_OWNER"}}
+</script>
+<style>
+/* STARTER: interactive-tool. Engine tested; the LOOK and the MODEL are placeholders.
+   VOICE   question first, then "try it", then what it means
+   IDEA    the visitor changes the inputs and the system answers at once; Play runs the process to a clear end state
+   PICTURE one persistent canvas (never recreated), results rebuilt from state
+   PHONE   Play opens focus mode: the whole tool fits one screen without scrolling; ⤢ makes the picture full screen */
+:root{color-scheme:light dark;
+  --bg:oklch(95.5% .006 220);--bg2:oklch(92% .008 220);--card:oklch(99% .003 220);--ink:oklch(22% .02 240);--ink2:oklch(37% .02 240);--mute:oklch(46% .02 240);
+  --rule:oklch(85% .01 230);--accent:oklch(52% .12 230);--on-accent:oklch(98% .01 230);
+  --ok:oklch(52% .13 150);--warn:oklch(58% .14 70);--bad:oklch(53% .18 28);
+  --display:"REPLACE_DISPLAY",ui-sans-serif,"Segoe UI",system-ui,sans-serif;--text:"REPLACE_TEXT",system-ui,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:oklch(18% .012 240);--bg2:oklch(22% .014 240);--card:oklch(23% .014 240);--ink:oklch(94% .006 220);--ink2:oklch(84% .008 220);--mute:oklch(74% .01 220);--rule:oklch(33% .014 240);--accent:oklch(74% .11 225);--on-accent:oklch(18% .02 230);--ok:oklch(74% .13 150);--warn:oklch(80% .13 75);--bad:oklch(72% .15 28)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px}.skip:focus{top:12px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top .wrap{display:flex;align-items:center;min-height:68px;gap:16px}
+.brand{font:700 18px/1 var(--display);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
+.intro{padding-block:clamp(28px,6vw,80px) clamp(20px,3vw,36px)}
+h1{font:700 clamp(36px,5.6vw,76px)/1 var(--display);letter-spacing:-.025em;margin:0 0 14px;max-width:18ch;text-wrap:balance;overflow-wrap:break-word}
+.intro p{font-size:clamp(18px,1.5vw,21px);color:var(--ink2);max-width:52ch;margin:0}
+h2{font:700 clamp(26px,3vw,40px)/1.08 var(--display);margin:0 0 12px;overflow-wrap:break-word}
+.btn{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* the tool */
+.tool{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:20px}
+.inputs{display:grid;gap:18px;align-content:start}
+.field label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.field output{font-variant-numeric:tabular-nums;color:var(--accent)}
+.field input{width:100%;accent-color:var(--accent);height:44px;margin:0}
+.field small{color:var(--mute);font-size:14px}
+.view{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;min-height:460px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{margin-left:auto}
+.pic{position:relative;border-radius:16px;background:var(--bg2);overflow:hidden;min-height:260px}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fsb{position:absolute;right:10px;top:10px;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.results div{background:var(--bg2);border-radius:14px;padding:10px 12px}
+.results dt{font-size:13.5px;color:var(--mute)}
+.results dd{margin:0;font:700 22px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
+.s-ok{color:var(--ok)}.s-warn{color:var(--warn)}.s-bad{color:var(--bad)}
+.end{margin:0;padding:12px 14px;border-radius:14px;background:color-mix(in oklch,var(--accent) 12%,var(--card));font-weight:600}
+.end:empty{display:none}
+.focus-close{display:none}
+/* focus mode (phone, after Play): the whole tool on one screen, nothing to scroll */
+.tool.focus{position:fixed;inset:0;z-index:70;border-radius:0;border:0;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;height:100dvh}
+.tool.focus .inputs{grid-template-columns:1fr 1fr;gap:6px 12px}
+.tool.focus .field small{display:none}
+.tool.focus .field label{font-size:13.5px}
+.tool.focus .view{min-height:0;gap:8px}
+.tool.focus .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tool.focus .results div{padding:6px 10px}
+.tool.focus .results dd{font-size:17px}
+.tool.focus .focus-close{display:inline-flex}
+.tool.focus .secondary{display:none}
+.pic.full{position:fixed;inset:0;z-index:90;border-radius:0}
+section.band{padding-block:clamp(48px,7vw,96px)}
+.explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.explain p{color:var(--ink2);margin:0}
+details.tests{margin-top:28px;border-top:1px solid var(--rule);padding-top:16px}
+details.tests summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.tests ol{margin:8px 0 0;padding-left:20px;font-size:15px;color:var(--ink2)}
+.note{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--rule);padding:24px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:860px){.tool{grid-template-columns:1fr;padding:14px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.view{min-height:0}.pic{min-height:240px;aspect-ratio:4/3}.tool.focus .pic{aspect-ratio:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Vositaga oʻtish</a>
+<header class="top"><div class="wrap"><a class="brand" href="./">REPLACE_OWNER</a></div></header>
+
+<main id="main">
+  <section class="wrap intro" aria-labelledby="h1">
+    <h1 id="h1">REPLACE_QUESTION: vosita javob beradigan savol</h1>
+    <p>REPLACE: nimani oʻzgartirib koʻrish mumkin va nima kuzatiladi. Pastdagi model namunadir, uni oʻz modelingiz bilan almashtiring.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-tool">
+    <h2 id="h-tool" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Vosita</h2>
+    <div class="tool" id="tool" tabindex="-1">
+      <form class="inputs" aria-label="Kirish qiymatlari" onsubmit="return false">
+        <div class="field"><label for="in-a">REPLACE_INPUT_A <output for="in-a" id="o-a"></output></label><input type="range" id="in-a" name="a" min="0" max="100" step="1"><small>REPLACE: bu nima va birligi</small></div>
+        <div class="field"><label for="in-b">REPLACE_INPUT_B <output for="in-b" id="o-b"></output></label><input type="range" id="in-b" name="b" min="0" max="100" step="1"><small>REPLACE</small></div>
+        <div class="field"><label for="in-c">REPLACE_INPUT_C <output for="in-c" id="o-c"></output></label><input type="range" id="in-c" name="c" min="50" max="500" step="10"><small>REPLACE</small></div>
+      </form>
+      <div class="view">
+        <div class="bar">
+          <button class="btn pri" type="button" data-act="play" aria-pressed="false">▶ Boshlash</button>
+          <button class="btn secondary" type="button" data-act="step">+1 qadam</button>
+          <button class="btn" type="button" data-act="reset">Qaytadan</button>
+          <button class="btn focus-close sp" type="button" data-act="close">✕ Yopish</button>
+        </div>
+        <div class="pic">
+          <canvas id="cv" role="img" aria-label="Jarayon grafigi"></canvas>
+          <button class="fsb" type="button" aria-label="Rasmni butun ekranda koʻrish" data-act="full">⤢</button>
+        </div>
+        <div>
+          <dl class="results" id="results" aria-live="polite"></dl>
+          <p class="end" id="end" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Bu simulyatsiya: natijalar REPLACE_SOURCE dagi qoidalar asosida hisoblanadi, haqiqiy oʻlchov emas.</p>
+  </section>
+
+  <section class="band wrap" aria-labelledby="h-how">
+    <h2 id="h-how">Qanday ishlaydi</h2>
+    <div class="explain">
+      <p>REPLACE: qoida 1 (manbasi bilan).</p>
+      <p>REPLACE: qoida 2.</p>
+      <p>REPLACE: jarayon qachon tugaydi va natija nimani anglatadi.</p>
+    </div>
+    <details class="tests"><summary id="t-sum">Oʻz-oʻzini tekshirish</summary><ol id="t-list"></ol></details>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© REPLACE_YEAR REPLACE_OWNER</span><a href="./privacy.html">Maxfiylik</a></div></footer>
+
+<script>
+(() => {
+  // ================= MODEL (REPLACE with the user's rules; keep it pure) =================
+  // Sample: a reservoir. Inflow a and outflow b per step, capacity c. Ends when full, empty or after MAX steps.
+  const MAX = 60;
+  const STATUS = { ok: 'Me\'yorda', warn: 'Diqqat', full: "Toʻldi", empty: "Boʻshadi", done: 'Muddat tugadi' }; // REPLACE with the document's exact status names
+  const init = p => ({ p: { ...p }, t: 0, level: p.c / 2, hist: [p.c / 2], playing: false, over: null });
+  function advance(s) {                    // one step; returns a NEW state
+    if (s.over) return s;
+    const level = Math.max(0, Math.min(s.p.c, s.level + s.p.a * 0.1 - s.p.b * 0.1));
+    const t = s.t + 1, hist = [...s.hist, level];
+    const over = level >= s.p.c ? 'full' : level <= 0 ? 'empty' : t >= MAX ? 'done' : null;
+    return { ...s, t, level, hist, over, playing: over ? false : s.playing };
+  }
+  const statusOf = s => s.over || (s.level > s.p.c * 0.85 || s.level < s.p.c * 0.15 ? 'warn' : 'ok');
+  const endText = { full: "Rezervuar toʻldi: oqim chiqishdan koʻp.", empty: "Rezervuar boʻshadi: chiqish oqimdan koʻp.", done: 'Muddat tugadi: tizim muvozanatda qoldi.' }; // REPLACE
+
+  // ================= SELF-TESTS (run in the page and headless: window.__s.runTests()) =================
+  function runTests() {
+    const T = [], ok = (name, cond) => T.push({ name, pass: !!cond });
+    const p = { a: 50, b: 50, c: 200 };
+    let s = init(p);
+    ok('starts at half capacity', s.level === 100);
+    ok('equal flows keep the level', advance(s).level === 100);
+    s = init({ a: 100, b: 0, c: 100 }); for (let i = 0; i < 200 && !s.over; i++) s = advance(s);
+    ok('more inflow ends "full"', s.over === 'full' && s.level === 100);
+    s = init({ a: 0, b: 100, c: 100 }); for (let i = 0; i < 200 && !s.over; i++) s = advance(s);
+    ok('more outflow ends "empty"', s.over === 'empty' && s.level === 0);
+    s = init(p); for (let i = 0; i < 200 && !s.over; i++) s = advance(s);
+    ok('balanced run ends at MAX steps', s.over === 'done' && s.t === MAX);
+    ok('every run reaches an end state', ['full', 'empty', 'done'].includes(s.over));
+    ok('advance after the end changes nothing', advance(s) === s);
+    ok('level never leaves 0..capacity', (() => { let q = init({ a: 100, b: 3, c: 50 }); for (let i = 0; i < 100; i++) { q = advance(q); if (q.level < 0 || q.level > 50) return false; } return true; })());
+    ok('history has one point per step', s.hist.length === s.t + 1);
+    ok('every status has a name', Object.keys(STATUS).every(k => STATUS[k]));
+    return T;
+  }
+
+  // ================= VIEW: one render from state; the canvas is never recreated =================
+  const $ = s => document.querySelector(s), tool = $('#tool'), cv = $('#cv'), ctx = cv.getContext('2d');
+  const ins = { a: $('#in-a'), b: $('#in-b'), c: $('#in-c') }, outs = { a: $('#o-a'), b: $('#o-b'), c: $('#o-c') };
+  const playBtn = tool.querySelector('[data-act=play]');
+  let S = init({ a: 55, b: 45, c: 200 });
+  Object.entries(ins).forEach(([k, el]) => el.value = S.p[k]);
+
+  function render() {
+    Object.entries(outs).forEach(([k, el]) => el.textContent = S.p[k]);
+    const st = statusOf(S), cls = st === 'ok' ? 's-ok' : st === 'warn' || st === 'done' ? 's-warn' : 's-bad';
+    $('#results').innerHTML =
+      `<div><dt>Qadam</dt><dd>${S.t} / ${MAX}</dd></div>` +
+      `<div><dt>Daraja</dt><dd>${Math.round(S.level)}</dd></div>` +
+      `<div><dt>Toʻlganlik</dt><dd>${Math.round(S.level / S.p.c * 100)}%</dd></div>` +
+      `<div><dt>Holat</dt><dd class="status ${cls}">${STATUS[st]}</dd></div>`;
+    $('#end').textContent = S.over ? endText[S.over] : '';
+    playBtn.setAttribute('aria-pressed', S.playing);
+    playBtn.textContent = S.playing ? '❚❚ Pauza' : S.over ? '▶ Yana' : '▶ Boshlash';
+    draw();
+  }
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    const pad = 16, tw = Math.min(120, w * 0.28), th = h - pad * 2;
+    // tank
+    ctx.strokeStyle = css('--ink2'); ctx.lineWidth = 2; ctx.strokeRect(pad, pad, tw, th);
+    const f = S.level / S.p.c; ctx.fillStyle = css('--accent'); ctx.fillRect(pad + 2, pad + th * (1 - f), tw - 4, th * f - 2);
+    // history line
+    const x0 = pad * 2 + tw, cw = w - x0 - pad;
+    ctx.strokeStyle = css('--rule'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, pad + th); ctx.lineTo(x0 + cw, pad + th); ctx.stroke();
+    ctx.strokeStyle = css('--accent'); ctx.lineWidth = 3; ctx.beginPath();
+    S.hist.forEach((v, i) => { const x = x0 + cw * i / MAX, y = pad + th * (1 - v / S.p.c); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+    ctx.fillStyle = css('--mute'); ctx.font = '13px system-ui'; ctx.fillText(`${S.t} / ${MAX}`, x0, pad + 12);
+  }
+
+  // ================= CONTROLS =================
+  let timer = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = () => innerWidth < 860;
+  function loop() { S = advance(S); render(); if (S.playing) timer = setTimeout(loop, reduce ? 60 : 160); }
+  function act(a) {
+    clearTimeout(timer);
+    if (a === 'play') { if (S.over) S = init(S.p); S = { ...S, playing: !S.playing }; if (S.playing && phone()) setFocus(true); if (S.playing) timer = setTimeout(loop, 0); }
+    if (a === 'step') { S = advance({ ...S, playing: false }); }
+    if (a === 'reset') { S = init(S.p); }
+    if (a === 'close') { S = { ...S, playing: false }; setFocus(false); }
+    if (a === 'full') { const pic = cv.parentElement, on = !pic.classList.contains('full'); pic.classList.toggle('full', on); pic.querySelector('.fsb').textContent = on ? '✕' : '⤢'; requestAnimationFrame(() => { size(); draw(); }); return; }
+    render();
+  }
+  function setFocus(on) { tool.classList.toggle('focus', on); document.body.style.overflow = on ? 'hidden' : ''; requestAnimationFrame(() => { size(); draw(); }); if (!on) playBtn.focus(); }
+  tool.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; const pic = cv.parentElement; if (pic.classList.contains('full')) act('full'); else if (tool.classList.contains('focus')) act('close'); });
+  Object.entries(ins).forEach(([k, el]) => el.addEventListener('input', () => { S = init({ ...S.p, [k]: +el.value }); render(); }));
+  new ResizeObserver(() => { size(); draw(); }).observe(cv.parentElement);
+
+  // tests in the page + debug hook for headless checks
+  const T = runTests(), passed = T.filter(t => t.pass).length;
+  $('#t-sum').textContent = `Oʻz-oʻzini tekshirish: ${passed} / ${T.length} oʻtdi`;
+  $('#t-list').innerHTML = T.map(t => `<li>${t.pass ? "oʻtdi" : 'XATO'}: ${t.name}</li>`).join('');
+  window.__s = { act, runTests, get state() { return S; } };
+  size(); render();
+})();
+</script>
+</body>
+</html>

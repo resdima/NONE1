@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: simulator-phone-focus
+expected_outcome: |
+  An interactive simulator page whose process always reaches an end state, with self-tests, a full-screen button on the 3D view, a one-screen focus mode when Play is pressed, compact phone rows, and status names identical to the user's document.

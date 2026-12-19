@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloqa va bron soʻrovi — REPLACE_NAME</title>
+<meta name="description" content="REPLACE: bron soʻrovi formasi, telefon, Telegram va e-mail; javob vaqti va toʻlov shartlari. 70-160 belgi.">
+<link rel="canonical" href="https://REPLACE_DOMAIN/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REPLACE_NAME">
+<meta property="og:title" content="Aloqa va bron soʻrovi — REPLACE_NAME">
+<meta property="og:description" content="REPLACE: bron soʻrovi formasi, telefon, Telegram va e-mail; javob vaqti va toʻlov shartlari. 70-160 belgi.">
+<meta property="og:url" content="https://REPLACE_DOMAIN/contact.html">
+<meta property="og:image" content="https://REPLACE_DOMAIN/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="REPLACE_OG_ALT">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#f5efe6">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Hotel","name":"REPLACE_NAME","url":"https://REPLACE_DOMAIN/","image":"https://REPLACE_DOMAIN/og-image.jpg","telephone":"REPLACE_PHONE","priceRange":"REPLACE_PRICE_RANGE","address":{"@type":"PostalAddress","streetAddress":"REPLACE_STREET","addressLocality":"REPLACE_CITY","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":"REPLACE_LAT","longitude":"REPLACE_LNG"},"checkinTime":"REPLACE_CHECKIN","checkoutTime":"REPLACE_CHECKOUT"}
+</script>
+<link rel="stylesheet" href="./assets/style.css">
+<script src="./assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Asosiy matnga oʻtish</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">REPLACE_NAME</a>
+  <nav id="nav" class="nav" aria-label="Asosiy">
+    <ul class="menu"><li><a href="./rooms.html">Xonalar</a></li><li><a href="./location.html">Joylashuv</a></li><li><a href="./contact.html" aria-current="page">Aloqa va bron</a></li></ul>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menyu</button>
+</div></header>
+
+<main id="main">
+  <section class="page-head wrap" aria-labelledby="h1">
+    <h1 id="h1">Aloqa va bron</h1>
+    <p class="lead">REPLACE: qachon javob berasiz (faqat haqiqiy vaʼda), toʻlov qanday.</p>
+  </section>
+  <section class="wrap" aria-label="Aloqa usullari va forma" style="padding-bottom:clamp(56px,8vw,120px)">
+    <div class="contact-grid">
+      <div>
+        <h2>Toʻgʻridan-toʻgʻri</h2>
+        <ul class="ways">
+          <li><a href="tel:REPLACE_PHONE"><span>Telefon</span><strong>REPLACE_PHONE</strong></a></li>
+          <li><a href="https://t.me/REPLACE_TELEGRAM"><span>Telegram</span><strong>@REPLACE_TELEGRAM</strong></a></li>
+          <li><a href="mailto:REPLACE_EMAIL"><span>E-mail</span><strong>REPLACE_EMAIL</strong></a></li>
+        </ul>
+      </div>
+      <form class="book" id="book" action="https://formspree.io/f/REPLACE_FORM_ID" method="POST" aria-labelledby="h-book" novalidate>
+        <h2 id="h-book" style="margin:0">Bron soʻrovi</h2>
+        <div class="row2">
+          <label>Kelish sanasi<input type="date" name="checkin" required></label>
+          <label>Ketish sanasi<input type="date" name="checkout" required></label>
+        </div>
+        <div class="row2">
+          <label>Mehmonlar<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label>Xona<select name="room"><option value="">Farqi yoʻq</option><option value="1">REPLACE_ROOM_1</option><option value="2">REPLACE_ROOM_2</option><option value="3">REPLACE_ROOM_3</option></select></label>
+        </div>
+        <label>Ismingiz<input name="name" autocomplete="name" required></label>
+        <label>Telefon yoki Telegram<input name="contact" autocomplete="tel" required></label>
+        <label>Izoh<textarea name="message"></textarea></label>
+        <label class="hp" aria-hidden="true">Bu maydonni boʻsh qoldiring<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        <button class="btn pri" type="submit">Soʻrov yuborish</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p style="font-size:14px;color:var(--mute);margin:0">Bu soʻrov, bron emas: biz boʻsh joyni tasdiqlab javob beramiz. <a href="./privacy.html">Ma'lumotlaringiz</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<script>
+  // ?room=2 from a room card preselects it
+  addEventListener('DOMContentLoaded', () => { const r = new URLSearchParams(location.search).get('room'); const s = document.querySelector('select[name=room]'); if (r && s) s.value = r; });
+</script>
+
+<footer class="site"><div class="wrap">
+  <div><strong>REPLACE_NAME</strong><p><small>REPLACE_ADDRESS</small></p></div>
+  <ul><li><a href="./">Bosh sahifa</a></li><li><a href="./rooms.html">Xonalar</a></li><li><a href="./location.html">Joylashuv</a></li><li><a href="./contact.html">Aloqa va bron</a></li></ul>
+  <ul><li><a href="tel:REPLACE_PHONE">REPLACE_PHONE</a></li><li><a href="https://t.me/REPLACE_TELEGRAM">Telegram</a></li><li><a href="./privacy.html">Maxfiylik</a></li></ul>
+  <p><small>© REPLACE_YEAR REPLACE_NAME. Rasmlar: REPLACE_IMAGE_CREDITS</small></p>
+</div></footer>
+<div class="callbar"><a class="btn" href="tel:REPLACE_PHONE">Qoʻngʻiroq</a><a class="btn pri" href="./contact.html#book">Bron qilish</a></div>
+</body>
+</html>
