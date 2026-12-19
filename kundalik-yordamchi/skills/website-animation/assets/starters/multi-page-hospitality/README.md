@@ -18,6 +18,7 @@
 - Bands use `padding-block`, so the `.wrap` side padding is never lost on phones (audit check `edge-hug`).
 
 ## What to replace
+- **Language:** the copy, `alt`, `aria-label`, form and status messages and the strings inside the scripts are in Uzbek. For another language translate all of them, set `<html lang>` and `og:locale` (the audit flags Uzbek words left in a non-Uzbek page).
 - Every `REPLACE_` value, the photos (real, licensed, credited in the footer), tokens and fonts, the one idea taken from the place itself.
 - A second language: copy the pages into `en/` (or `ru/`), translate, add `hreflang` links on every page and a language switch in the header; add them to `sitemap.xml`.
 - Rooms: as many `<article class="room">` as there are; keep prices and conditions as the owner gives them.

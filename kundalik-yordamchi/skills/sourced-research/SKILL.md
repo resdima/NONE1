@@ -1,6 +1,6 @@
 ---
 name: sourced-research
-description: Researches any topic on the web and returns findings where every number, date and claim carries its source. Use when the user asks to research, find information, collect facts or statistics, compare options, check what is true now, "o'rganib chiq", "ma'lumot top", "manbalar bilan", or when another task (a site, deck, brief) needs facts that are not in the user's material. Also checks whether facts in existing work are still current ("yangi ma'lumot bormi", "eskirmaganmi") and asks before changing any.
+description: Researches any topic on the web and returns findings where every number, date and claim carries its source. Use when the user asks to research, find information, collect facts or statistics, compare options or check what is true now ("research this", "find sources", "with sources", "o'rganib chiq", "ma'lumot top", "manbalar bilan"), or when another task (a site, deck, brief) needs facts that are not in the user's material. Also checks whether facts in existing work are still current ("is this still true", "eskirmaganmi") and asks before changing any.
 ---
 
 # Sourced research

@@ -283,6 +283,9 @@ for (const w of widths) {
       const imgs = [...document.querySelectorAll('img')].filter(i => i.getAttribute('src')).map(i => ({ src: (i.currentSrc || i.src).split('?')[0].split('/').pop().slice(0, 40), fmt: ((i.currentSrc || i.src).match(/\.(\w+)(\?|$)/) || [])[1] || (i.src.startsWith('data:') ? i.src.slice(5, 15) : ''), srcset: !!i.srcset || !!i.closest('picture'), sized: i.hasAttribute('width') && i.hasAttribute('height'), lazy: i.loading === 'lazy', alt: i.hasAttribute('alt'), big: i.naturalWidth > 1.6 * i.getBoundingClientRect().width * devicePixelRatio && i.naturalWidth > 600 }));
       return {
         // Uzbek oʻ/gʻ must use ʻ (U+02BB); an apostrophe or backtick is a typing slip that fonts render as a quote mark
+        // text in another language than <html lang> (for example Uzbek starter strings left in an English page)
+        uzWords: (document.body.innerText.match(/\b(va|uchun|bilan|emas|yoki|qiling|sahifa|bosh|yozing|soʻrov\w*|koʻr\w*|boʻl\w*)\b/gi) || []).length,
+        words: (document.body.innerText.match(/\S+/g) || []).length,
         uzApos: /^uz/i.test(document.documentElement.lang) ? [...new Set(document.body.innerText.match(/[A-Za-z]*[oOgG]['’`](?=[a-z])[a-z]*/g) || [])].slice(0, 8) : [],
         lang: document.documentElement.lang, title: document.title, desc: meta('description'), canonical: q('link[rel=canonical]')?.href || '',
         og: { title: meta('og:title'), desc: meta('og:description'), image: meta('og:image'), url: meta('og:url'), type: meta('og:type'), alt: meta('og:image:alt') }, twitter: meta('twitter:card'),
@@ -308,6 +311,8 @@ for (const w of widths) {
     need('theme-color', L.theme, L.theme ? 'yes' : 'missing', 'meta theme-color', '', true);
     need('JSON-LD', L.ld.length && !L.ld.includes('INVALID'), L.ld.join(' | ') || 'none', 'schema type for the site', '', true);
     need('no placeholders', !L.ph.length, L.ph.join(', ') || 'none', 'none');
+    const uzShare = L.words ? L.uzWords / L.words : 0;
+    need('text matches <html lang>', /^uz/i.test(L.lang) || uzShare < 0.02, /^uz/i.test(L.lang) ? 'uz' : `${L.lang || 'no lang'}: ${(uzShare * 100).toFixed(1)}% Uzbek words`, 'no strings left in another language', '', true);
     need('Uzbek oʻ/gʻ marks (U+02BB)', !L.uzApos.length, L.uzApos.join(', ') || 'ok', 'oʻ gʻ with ʻ, not an apostrophe', '', true);
     // a hash without a matching id may still be a route of a one-file app: count it as resolved if going there changes the screen
     const dead = [];

@@ -1,6 +1,6 @@
 ---
 name: quality-check
-description: Checks finished work before it reaches the user - websites and visual pages on phone, tablet and laptop, documents and slides by opening them, numbers by recomputing them - and fixes what is wrong. Use before delivering any website, page, design, deck or document, and when the user says "tekshir", "xato qolmasin", "mukammal qil", "telefonga moslashtir", "check it", "make it perfect", or complains that something looks broken.
+description: Checks finished work before it reaches the user - websites and visual pages on phone, tablet and laptop with a measured audit (Lighthouse, Core Web Vitals, accessibility), documents and slides by opening them, numbers by recomputing them - and fixes what is wrong. Use before delivering any website, page, design, deck or document, before a site goes live, and when the user says "check it", "make it perfect", "is it fast", "ready to launch", "tekshir", "xato qolmasin", "telefonga moslashtir", or complains that something looks broken.
 ---
 
 # Quality check

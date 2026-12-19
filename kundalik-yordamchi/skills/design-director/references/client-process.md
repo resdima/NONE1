@@ -13,7 +13,7 @@
 Write the answers as a short brief at the top of DESIGN.md and confirm it in one line before directions.
 
 ## Proposal (when the work is for a paying client)
-Use website-animation `assets/client-kit/taklif.md` (Uzbek, client-facing). Fill it from the brief:
+Use website-animation `assets/client-kit/taklif.md` (Uzbek) or `assets/client-kit/en/proposal.md` (English), in the client's language. Fill it from the brief:
 - **Scope in stages**, each with what the client receives and a duration in working days: research and brief → 2-3 directions → design system → build → measured check → launch and hand-off.
 - **Not included**, written out (photo or video shoots, paid AI credits, copywriting, translation, domain and hosting fees, ads), so nothing is assumed.
 - **What the client must send** (texts, facts, real photos, logo files, one decision maker and a reply time) and that the domain and hosting accounts are opened **in the client's name**.

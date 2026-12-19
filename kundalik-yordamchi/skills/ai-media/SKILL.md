@@ -1,6 +1,6 @@
 ---
 name: ai-media
-description: Adds AI-generated images and video to the user's work - realistic pictures and vector illustrations made through the Figma connector's AI models, and ready-to-use prompts for Higgsfield video - then embeds the results in websites and pages. Use when the user wants realistic visuals, photos, renders, illustrations, icons or video for a site, deck or post, mentions Figma AI, Weave, Higgsfield, "rasm yarat", "realistik rasm", "video kerak", "prompt yoz", or when the website-animation skill needs visuals that code alone cannot draw.
+description: Adds AI-generated images and video to the user's work - realistic pictures and vector illustrations made through the Figma connector's AI models, and ready-to-use prompts for Higgsfield video - then embeds the results in websites and pages. Use when the user wants realistic visuals, photos, renders, illustrations, icons or video for a site, deck or post ("make an image", "realistic photo", "I need a video", "write a prompt", "rasm yarat", "video kerak", "prompt yoz"), mentions Figma AI, Weave or Higgsfield, or when the website-animation skill needs visuals that code alone cannot draw.
 ---
 
 # AI images and video

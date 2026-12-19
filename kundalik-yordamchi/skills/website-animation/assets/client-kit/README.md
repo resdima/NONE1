@@ -1,6 +1,6 @@
 # Client kit: proposal, revisions, hand-off
 
-Templates for doing a site (or any design job) for a paying client. Client-facing files are in Uzbek; fill every `PLACEHOLDER` from the owner (the person doing the work) and the client. **Never invent prices, dates, guarantees or past clients.** Rules for using them: `design-director/references/client-process.md` (Proposal, Revision stages, Hand-off package).
+Templates for doing a site (or any design job) for a paying client. Client-facing files are in Uzbek here and in English in `en/` (`proposal.md`, `revision-log.md`, `handoff-package.md`); use the client's language, translate for any other; fill every `PLACEHOLDER` from the owner (the person doing the work) and the client. **Never invent prices, dates, guarantees or past clients.** Rules for using them: `design-director/references/client-process.md` (Proposal, Revision stages, Hand-off package).
 
 | File | When | What it holds |
 |---|---|---|

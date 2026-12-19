@@ -13,6 +13,7 @@
 - Results in `aria-live="polite"`, end message `role="status"`, range inputs 44 px tall with visible labels and live `<output>` values; colours with names, never colour alone.
 
 ## What to replace
+- **Language:** the copy, `alt`, `aria-label`, form and status messages and the strings inside the scripts are in Uzbek. For another language translate all of them, set `<html lang>` and `og:locale` (the audit flags Uzbek words left in a non-Uzbek page).
 - The sample reservoir model (inflow, outflow, capacity) with the user's rules; keep the functions pure and the names of states exactly as the source document has them; cite the source under the tool.
 - The canvas drawing in `draw()`; inputs, units, ranges, defaults; all `REPLACE_` copy; tokens and fonts.
 - Icons: `node ../../../scripts/make-icons.mjs favicon.svg --bg "#hex"`.

@@ -14,6 +14,7 @@
 - The one action is on the first screen ("Loyihangizni yozing" + Telegram), not only at the end: a test critic marked Clarity 6 without it.
 
 ## What to replace (all of it)
+- **Language:** the copy, `alt`, `aria-label`, form and status messages and the strings inside the scripts are in Uzbek. For another language translate all of them, set `<html lang>` and `og:locale` (the audit flags Uzbek words left in a non-Uzbek page).
 - Every `REPLACE_` value; one `work/<slug>.html` per project (copy project-1, change the `view-transition-name` to match its list row, title, description, canonical, og tags).
 - Covers in `covers/` are placeholders: real project images (AVIF/WebP, `srcset`, one crop ratio). Credit the team on every case page.
 - Tokens, fonts and each project's motion signature (the hover shift is the default; give each project its own small move inside one system, design-director `formats/website.md`).

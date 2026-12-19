@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: english-site
+expected_outcome: |
+  An English request gets English replies and a fully English site: researched, 2-3 directions, built from a starter with every string translated (copy, alt, aria-label, form and script messages), lang and og:locale set, no Uzbek strings left, and measured 90+ in Lighthouse mobile.

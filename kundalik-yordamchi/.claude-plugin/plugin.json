@@ -1,7 +1,7 @@
 {
   "name": "kundalik-yordamchi",
-  "version": "0.13.0",
-  "description": "General helpers for everyday work: an art director for sites, slides, brand identity, app UI, social, print, packaging, infographics and motion (Uzbek-ready fonts, AI-look detector, idea bank, DESIGN.md memory, Figma and Canva output, independent critic), a website builder for any kind of site that researches the niche and proposes directions before building (3D, scroll, interactive tools, phone-first, GitHub Pages and QR delivery, demo videos), AI images and video, sourced research with fact freshness checks, big projects in Claude Code, and an automatic quality check before anything is delivered: a measured audit on any OS (Lighthouse mobile, Core Web Vitals, axe WCAG 2.2, phone and laptop shots), a launch checklist and kit, and five tested site starters.",
+  "version": "0.14.0",
+  "description": "General helpers for everyday work, in English, Uzbek or any language: an art director for sites, slides, brand identity, app UI, social, print, packaging, infographics and motion (Uzbek-ready fonts, AI-look detector, idea bank, DESIGN.md memory, Figma and Canva output, independent critic), a website builder for any kind of site that researches the niche and proposes directions before building (3D, scroll, interactive tools, phone-first, GitHub Pages and QR delivery, demo videos), AI images and video, sourced research with fact freshness checks, big projects in Claude Code, and an automatic quality check before anything is delivered: a measured audit on any OS (Lighthouse mobile, Core Web Vitals, axe WCAG 2.2, phone and laptop shots), a launch checklist and kit, and five tested site starters.",
   "author": {
     "name": "Diyor"
   },
@@ -15,6 +15,7 @@
     "canva",
     "claude-code",
     "design",
+    "english",
     "figma",
     "freshness",
     "github-pages",

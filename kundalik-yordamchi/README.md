@@ -13,12 +13,38 @@ Har qanday mavzudagi ish uchun oltita umumiy skill.
 
 Chat'da `/` yozib ham chaqirish mumkin.
 
+## In English
+
+Six general skills that work in English, Uzbek or any other language: the plugin replies in the language you write in, and builds sites and documents in their audience's language.
+
+| Skill | What it does |
+|---|---|
+| design-director | An art director for any visual work: sites, slides, logo and brand, app UI, social posts, posters, packaging, infographics, motion. Derives the idea from the subject, proposes 2-3 directions, keeps a DESIGN.md, avoids the generic AI look, checks fonts for every script, works in Figma or Canva, and has the result scored by an independent critic. |
+| website-animation | Any kind of website from a short description: researches the subject and the best sites in its niche, proposes 2-3 directions, builds from tested starters (3D product, brand, portfolio, interactive tool, multi-page hospitality), phone-first, and delivers as an artifact, offline HTML or GitHub Pages with QR codes. Client kit: proposal, revision log, hand-off package. |
+| quality-check | A measured audit on any OS (Lighthouse mobile, LCP, CLS, TBT and measured INP, axe WCAG 2.2 AA, 390 and 1440 px screenshots, keyboard and target-size checks), a launch checklist and kit, and checks for documents and slides. |
+| sourced-research | Web research where every number, date and claim carries its source; checks whether facts are still current. |
+| ai-media | AI images through the Figma connector (asks before spending credits) and ready-to-use Higgsfield video prompts. |
+| claude-code-project | Prepares and runs a big project in Claude Code: materials, brief, CLAUDE.md, the task prompt, an approved plan, staged builds with checks. |
+
+Try: "Build a site for my ceramics studio, research it and propose directions", "Check this page on a phone and fix it", "Get this site ready to launch", "Write a client proposal for a hotel website".
+
+Install (Claude Code): `claude plugin marketplace add resdima/NONE1`, then `claude plugin install kundalik-yordamchi@kundalik`. Licence: MIT.
+
 ## Oʻrnatish
 - **Claude Code, bitta sessiya uchun (papka yoki .zip):** `claude --plugin-dir ./kundalik-yordamchi`
 - **Marketplace orqali:** `/plugin install kundalik-yordamchi --marketplace resdima/NONE1` (yoki `claude plugin marketplace add resdima/NONE1`, keyin `claude plugin install kundalik-yordamchi@kundalik`)
 - **Claude ilovasi:** `kundalik-yordamchi.plugin` faylini plaginlar boʻlimiga yuklang.
 - Tekshirish: `claude plugin validate .claude-plugin/plugin.json`. Sinovlar (pullik agent ishga tushadi, avval narxini koʻring): `claude plugin eval . --case "starter-*"`.
 - Audit skripti birinchi ishga tushganda Playwright, Lighthouse va axe-core'ni plagin papkasidan tashqariga oʻrnatadi (`~/.kundalik-yordamchi/audit-deps`); Node 18+ va Chrome yoki Edge kerak.
+
+## 0.14.0 — ingliz tilida ham
+
+- Plagin endi ingliz tilida ham toʻliq ishlaydi: skill tavsiflarida inglizcha va oʻzbekcha iboralar, javob foydalanuvchi tilida, sayt va hujjat esa auditoriya tilida.
+- **Til qoidasi** (website-animation): matn, `alt`, `aria-label`, forma xabarlari, skript ichidagi satrlar, `<html lang>`, `og:locale`, sana va raqam formati sayt tilida; oʻzbekcha starterlar boshqa tilga toʻliq tarjima qilinadi.
+- **Inglizcha shablonlar:** `launch-kit/en/` (404, maxfiylik), `client-kit/en/` (proposal, revision log, hand-off package).
+- **Yangi audit tekshiruvi:** sahifa tili (`<html lang>`) bilan matn tili mos kelmasa (masalan, inglizcha sahifada oʻzbekcha starter satrlari qolsa) — xato.
+- Shrift va imlo qoidalari ishning tiliga bogʻliq (oʻzbekcha boʻlsa oʻ/gʻ belgilari; inglizcha boʻlsa ham AI-default shriftlardan qochish).
+- README da inglizcha boʻlim. Yangi sinov: english-site.
 
 ## 0.13.0 — oʻlchab tekshirish, tayyor shablonlar, ishga tushirishga tayyor
 

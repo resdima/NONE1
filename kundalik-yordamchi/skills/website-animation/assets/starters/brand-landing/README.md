@@ -13,6 +13,7 @@
 - Contact form: Formspree `action`, visible labels, honeypot `_gotcha`, required-field messages next to the action, sending state, real success and error text; Telegram, phone and e-mail as alternatives.
 
 ## What to replace (all of it)
+- **Language:** the copy, `alt`, `aria-label`, form and status messages and the strings inside the scripts are in Uzbek. For another language translate all of them, set `<html lang>` and `og:locale` (the audit flags Uzbek words left in a non-Uzbek page).
 - Every `REPLACE_` value. Proof: only real numbers, clients or work, each with its source; if there is none yet, remove the block instead of inventing it.
 - `hero-poster.webp` / `hero-poster-800.webp` (a placeholder pattern, already in the right format and sizes) with the brand's own photo in AVIF/WebP at the same two widths; keep large decorative SVGs out of the hero (they are rasterised on the main thread and cost TBT); set `data-video` if there is footage.
 - Tokens, fonts, layout rhythm, the motion signature (the drift is a default, not a style).

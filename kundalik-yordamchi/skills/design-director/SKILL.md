@@ -1,6 +1,6 @@
 ---
 name: design-director
-description: Acts as a strong art director for any visual work - websites and scroll stories, slide decks, logos and brand identity, app and dashboard UI, social posts, banners, posters, packaging, infographics, motion and short video, icons and illustration. Derives the concept from the subject, proposes 2-3 directions, keeps a project DESIGN.md and the user's taste, checks Uzbek and Cyrillic fonts, avoids the generic AI look, designs editable files in Figma or Canva, and scores the result with an independent critic. Use before making or redesigning any of these, when the user says "dizayn yoqmadi", "chiroyliroq qil", "kuchli dizayn", "premium", "redesign", "slayd", "taqdimot", "logo kerak", "brend", "ilova dizayni", "post dizayn", "banner", "afisha", "qadoq", "infografika", "animatsiyali logo", "kuchliroq qil", "soddalashtir", or sends references to match. Works with website-animation, ai-media, quality-check, the pptx skill or a Slides artifact type, and the Figma and Canva connectors.
+description: Acts as a strong art director for any visual work - websites, slide decks, logos and brand identity, app and dashboard UI, social posts, banners, posters, packaging, infographics, motion and short video, icons and illustration. Derives the concept from the subject, proposes 2-3 directions, keeps a project DESIGN.md and the user's taste, checks fonts for every script used (Latin, Uzbek, Cyrillic), avoids the generic AI look, designs editable files in Figma or Canva, and scores the result with an independent critic. Use before making or redesigning any of these, when the user says "make it better", "bolder", "premium", "redesign", "slides", "logo", "brand", "poster", "packaging", "dizayn yoqmadi", "chiroyliroq qil", "kuchliroq qil", "soddalashtir", "slayd", "logo kerak", or sends references to match. Works with website-animation, ai-media, quality-check, the pptx skill or a Slides artifact type, and the Figma and Canva connectors.
 ---
 
 # Design director
@@ -36,7 +36,7 @@ Name the format, open its file and follow it on top of the workflow:
 
 All files are in `references/`. Always also use:
 - `taste-profile.md` (the person) and `design-file.md` (the project's DESIGN.md) — read both before directions, update both after decisions.
-- `fonts-uzbek.md` for any type choice (glyph support and no AI-default fonts), `color.md` for palettes and tokens, `composition.md`, `copy.md`.
+- `fonts-uzbek.md` for any type choice (glyph check for every script used, no AI-default fonts; English-only work still follows its AI-default and pairing rules), `color.md` for palettes and tokens, `composition.md`, `copy.md`.
 - `culture-uzbek.md` whenever local motifs, holidays or audiences are involved.
 - `client-process.md` for the brief, presenting, revisions, hand-off and licences.
 - `figma-output.md` or `canva-output.md` when that connector is available and the result should stay editable.
@@ -69,7 +69,7 @@ Check what is connected (Figma, Canva, Higgsfield, Weave) before planning; never
 Decks plan imagery too: a cover picture, one picture slide or strip, and the closing slide (`formats/slides.md` 2d); a deck without pictures caps Imagery at 6. Never ship toy-like low-poly props; go abstract and elegant when realism is impossible (`realism-3d.md`). Text and logos are never generated inside AI images: add them in layout.
 
 ### 5. Words
-Edit every headline, slide title, button and caption with `copy.md`: benefit or finding first, one specific primary action, no unbacked claims or hype words, correct Uzbek spelling and oʻ/gʻ marks.
+Edit every headline, slide title, button and caption with `copy.md`: benefit or finding first, one specific primary action, no unbacked claims or hype words, correct spelling in the work's language (Uzbek: the oʻ/gʻ marks).
 
 ### 6. Motion
 Animated sites meet `animated-standard.md` in full (nothing important stands still, one meaningful move per section, the screen breathes when scrolling stops) with `motion.md`. Decks: builds in speech order, one quiet transition. Video and logo animation: `formats/motion-video.md`.

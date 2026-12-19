@@ -1,6 +1,6 @@
 ---
 name: claude-code-project
-description: Prepares and runs a big project in Claude Code (the Code tab of the Claude desktop app, the terminal or claude.ai/code) - gathers a materials folder, writes the project brief and CLAUDE.md rules, writes the big task prompt, gets the plan approved, then builds in stages with checks. Use when the user says "Claude Code'da loyiha", "katta loyiha qilmoqchiman", "topshiriq yozib ber", "materiallarni tayyorla", "agent rejimida qil", or wants a site, app or tool built over hours instead of in one reply.
+description: Prepares and runs a big project in Claude Code (the Code tab of the Claude desktop app, the terminal or claude.ai/code) - gathers a materials folder, writes the project brief and CLAUDE.md rules, writes the big task prompt, gets the plan approved, then builds in stages with checks. Use when the user says "big project in Claude Code", "write the task prompt", "prepare the materials", "Claude Code'da loyiha", "katta loyiha", "topshiriq yozib ber", or wants a site, app or tool built over hours instead of in one reply.
 ---
 
 # Big project in Claude Code

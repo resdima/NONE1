@@ -16,6 +16,7 @@
 - **Long objects** (a knife, a pen, a bridge): fit the overview stops by the horizontal field of view, or the ends are cut on a phone (see `design-director/references/realism-3d.md`, procedural metal).
 
 ## What to replace (all of it)
+- **Language:** the copy, `alt`, `aria-label`, form and status messages and the strings inside the scripts are in Uzbek. For another language translate all of them, set `<html lang>` and `og:locale` (the audit flags Uzbek words left in a non-Uzbek page).
 - Every `REPLACE_` value: copy, head tags, JSON-LD (only real facts; no price unless real), footer credit.
 - The look: tokens in `:root`, fonts (`fonts-uzbek.md`), layout rhythm, the poster (a real still in AVIF/WebP, not the silhouette).
 - The model: the user's CAD/scan or a licensed model (Poly Haven CC0, Sketchfab with its licence written in the footer), compressed per `quality-check/references/measurement.md`. The lathe vessel is only a lighting test.

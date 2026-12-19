@@ -1,13 +1,17 @@
 {
   "name": "kundalik",
-  "owner": { "name": "Diyor" },
-  "metadata": { "description": "Diyorning plaginlari: kundalik ish uchun yordamchilar." },
+  "owner": {
+    "name": "Diyor"
+  },
+  "metadata": {
+    "description": "Diyorning plaginlari: kundalik ish uchun yordamchilar."
+  },
   "plugins": [
     {
       "name": "kundalik-yordamchi",
       "source": "./kundalik-yordamchi",
-      "description": "Art director, sayt quruvchi (izlanish, 3D, telefon), o'lchovli sifat tekshiruvi, manbali izlanish, AI rasm va video, katta loyihalar.",
-      "version": "0.13.0"
+      "description": "Art director, website builder (research, 3D, phone-first), measured quality check, sourced research, AI images and video, big projects — in English, Uzbek or any language.",
+      "version": "0.14.0"
     }
   ]
 }
